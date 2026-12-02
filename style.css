@@ -561,13 +561,15 @@ body {
 }
 
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-lg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
   width: 100%;
 }
 
 .team-card {
+  flex: 0 1 calc((100% - 4 * var(--space-md)) / 5);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -605,14 +607,14 @@ body {
 }
 
 .team-info {
-  padding: var(--space-md) var(--space-sm) var(--space-lg);
+  padding: var(--space-md) var(--space-xs) var(--space-lg);
   text-align: center;
   width: 100%;
 }
 
 .team-name {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 600;
   color: var(--color-text-primary);
   margin-bottom: 2px;
@@ -620,24 +622,31 @@ body {
 
 .team-role {
   font-family: var(--font-sans);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: var(--color-accent);
   font-weight: 600;
 }
 
-@media (max-width: 900px) {
-  .team-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-md);
+@media (max-width: 960px) {
+  .team-card {
+    flex: 0 1 calc((100% - 2 * var(--space-md)) / 3);
+  }
+}
+
+@media (max-width: 680px) {
+  .team-card {
+    flex: 0 1 calc((100% - var(--space-md)) / 2);
   }
 }
 
 @media (max-width: 480px) {
   .team-grid {
-    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+  }
+  .team-card {
+    flex: 0 1 calc((100% - 12px) / 2);
   }
   .team-info {
     padding: 10px 6px 14px;
