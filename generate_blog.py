@@ -132,6 +132,36 @@ header_template = """<!DOCTYPE html>
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1197902635995157');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1197902635995157&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<script>
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('a, button');
+  if (!el || typeof fbq !== 'function') return;
+  var href = (el.getAttribute('href') || '').toLowerCase();
+  var text = (el.textContent || '').toLowerCase();
+  if (href.indexOf('tel:') === 0) {
+    fbq('track', 'Contact');            // phone number tap
+  } else if (text.indexOf('book') > -1 || href.indexOf('book') > -1) {
+    fbq('track', 'Lead');               // Book Now click
+  }
+});
+</script>
 </head>
 <body>
   <header style="background-color: var(--color-bg-primary); padding: var(--space-xs) var(--space-md);">
@@ -159,7 +189,7 @@ footer_template = """
     </p>
     <a href="https://book.squareup.com/appointments/d34rhdcazwo38t/location/L2K4HDPJ9GD77?rwg_token=AE37R_ibhKv9c_ppnG9isv6O2e0KGNxafWN1WFI0hpzIcBoU0vepBfBXgxU9D-uWhLQhBl4fD_9iYn9DoJrqm6km4a09WHGQCg%3D%3D" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Book Appointment Online</a>
     <div style="margin-top: var(--space-2xl); text-align: center; font-size: 0.9rem; color: var(--color-text-secondary);">
-      &copy; 2026 Blue Shadows Barbers. All rights reserved.
+      &copy; 2026 Blue Shadows Barbers. All rights reserved. &middot; <a href="privacy.html" class="footer-link">Privacy Policy</a>
     </div>
   </section>
 
