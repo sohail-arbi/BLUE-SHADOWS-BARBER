@@ -123,6 +123,10 @@ document.addEventListener('click', function (e) {
         <a href="https://book.squareup.com/appointments/d34rhdcazwo38t/location/L2K4HDPJ9GD77" class="btn btn-primary" target="_blank" onclick="gtag('event', 'conversion', {'send_to': 'AW-17551570187/qe3NCIyTnPqCEIvqnrFB', 'value': 1.0, 'currency': 'CAD'});" rel="noopener noreferrer">Book Visit</a>
         <a href="#services" class="btn btn-secondary">Explore Services</a>
       </div>
+      <div id="december-offer" class="hero-offer-banner animate-fade-in-up" style="animation-delay: 0.6s;">
+        <span class="hero-offer-badge">December Offer</span>
+        <span class="hero-offer-text">Get a complimentary facial scrub with any men&rsquo;s haircut. Just mention the offer when you come in.</span>
+      </div>
     </div>
     
     <!-- Hero Image overlapping the sections -->
@@ -356,6 +360,22 @@ document.addEventListener('click', function (e) {
             <h3 class="card-title">Hair Wash</h3>
             <div class="card-price">CA$5.00 &middot; 5 min</div>
             <p class="card-desc">A refreshing hair wash service to clean and invigorate your scalp.</p>
+          </div>
+        </div>
+        <div class="card card-dark">
+          <img src="gallery images/new_3.jpeg" alt="Men's Perm" class="card-img" />
+          <div class="card-body">
+            <h3 class="card-title">Men's Perm</h3>
+            <div class="card-price">CA$100.00 &ndash; CA$200.00</div>
+            <p class="card-desc">Depending on hair length. Our perm specialist will confirm the exact price.</p>
+          </div>
+        </div>
+        <div class="card card-medium">
+          <img src="gallery images/womens-services.jpg" alt="Women's Services" class="card-img" />
+          <div class="card-body">
+            <h3 class="card-title">Women's Services</h3>
+            <div class="card-price">CA$45.00 &ndash; CA$90.00</div>
+            <p class="card-desc">Haircut CA$45, hairstyling CA$45, or both for CA$90.</p>
           </div>
         </div>
       </div>
@@ -613,6 +633,14 @@ document.addEventListener('click', function (e) {
     mobileMenuBtn.addEventListener('click', () => {
       navLinks.classList.toggle('active');
     });
+
+    // Automatically remove December offer after December 31, 2026
+    (function() {
+      var offerEl = document.getElementById('december-offer');
+      if (offerEl && new Date() > new Date('2026-12-31T23:59:59')) {
+        offerEl.style.display = 'none';
+      }
+    })();
 
     // High-end Scroll Reveal Animation
     document.addEventListener('DOMContentLoaded', () => {

@@ -163,6 +163,38 @@ body {
   justify-content: center;
 }
 
+.hero-offer-banner {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-xs);
+  max-width: 640px;
+  padding: 10px 18px;
+  border-radius: var(--space-xl);
+  background-color: var(--color-bg-secondary);
+  border: 1px solid rgba(27, 117, 188, 0.25);
+  box-shadow: 0 8px 20px rgba(26, 47, 76, 0.06);
+  font-size: 0.95rem;
+  color: var(--color-text-primary);
+}
+
+.hero-offer-badge {
+  background-color: #1B75BC;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: var(--space-xl);
+}
+
+.hero-offer-text {
+  color: var(--color-text-primary);
+  line-height: 1.4;
+}
+
 .btn {
   /* Standardized to 12px (4pt scale) and 32px (8pt scale) */
   padding: 12px var(--space-lg); 
