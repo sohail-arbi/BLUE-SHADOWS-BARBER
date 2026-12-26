@@ -36,10 +36,6 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(express.static(path.join(__dirname, 'public'), {
-  dotfiles: 'ignore'
-}));
-
 app.use(express.static(__dirname, {
   extensions: ['html'],
   dotfiles: 'ignore'
